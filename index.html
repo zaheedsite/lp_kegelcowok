@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Pria Kuat - Latihan Kegel untuk Performa Terbaik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Bebas Neue', 'sans-serif'],
+                        body: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-primary: #fefce8;
+            --bg-secondary: #fef9c3;
+            --bg-card: #ffffff;
+            --accent-amber: #d97706;
+            --accent-amber-dark: #b45309;
+            --text-primary: #1c1917;
+            --text-secondary: #57534e;
+            --text-muted: #a8a29e;
+            --border-color: #e7e5e4;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fefce8 !important;
+            color: #1c1917;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 0.02em;
+        }
+
+        .bg-pattern {
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(217, 119, 6, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(217, 119, 6, 0.06) 0%, transparent 50%);
+        }
+
+        .card-white {
+            background: #ffffff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e7e5e4;
+        }
+
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
+            box-shadow: 0 4px 16px rgba(217, 119, 6, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 6px 24px rgba(217, 119, 6, 0.45);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .text-gradient-amber {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid #d97706;
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
+        .btn-cta {
+            text-decoration: none !important;
+            color: #ffffff !important;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #fef3c7;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #fbbf24;
+            border-radius: 4px;
+        }
+
+        .countdown-bar {
+            background: linear-gradient(90deg, #dc2626 0%, #b91c1c 100%);
+        }
+
+        .badge-amber {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq-content.open {
+            max-height: 200px;
+            padding-bottom: 1rem;
+        }
+
+        .problem-icon {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+        }
+
+        /* Coach Section Styles */
+        .coach-ring {
+            background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 50%, #d97706 100%);
+            padding: 4px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="bg-pattern">
+    <main class="relative z-10 max-w-2xl mx-auto px-4 py-6">
+        
+        <!-- SCARCITY BAR -->
+        <section class="reveal mb-6">
+            <div class="countdown-bar rounded-xl py-4 px-5 shadow-lg">
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 text-center">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="text-white font-semibold text-sm">PROMO BERAKHIR DALAM</span>
+                    </div>
+                    <div class="bg-white/20 rounded-lg px-4 py-1.5">
+                        <span id="countdown" class="text-white font-bold text-lg tracking-wider">23:59:59</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-white/90 text-sm">Harga naik jadi</span>
+                        <span class="bg-white text-red-600 font-bold text-sm px-2 py-0.5 rounded">Rp 399.000</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HERO SECTION -->
+        <section class="reveal mb-10">
+            <div class="text-center mb-8">
+                <div class="inline-block bg-gradient-to-r from-amber-100 to-amber-50 rounded-2xl px-6 py-4 mb-5 border-2 border-amber-300 shadow-lg">
+                    <p class="font-display text-2xl sm:text-3xl text-amber-800 tracking-wide">
+                        TAHAN LEBIH LAMA TANPA OBAT
+                    </p>
+                </div>
+                
+                <h1 class="font-display text-4xl sm:text-5xl md:text-6xl text-stone-900 leading-tight mb-4">
+                    SUDAH <span class="text-gradient-amber">CAPEK</span> SELESAI<br>
+                    TERLALU CEPAT?
+                </h1>
+                <p class="text-lg text-stone-600 max-w-md mx-auto leading-relaxed">
+                    Kamu nggak sendirian. Ribuan pria mengalami hal yang sama dan banyak yang sudah menemukan caranya.
+                </p>
+            </div>
+            
+            <div class="relative rounded-2xl overflow-hidden card-white mb-6">
+                <img src="https://cdn.scalev.id/uploads/1774277417/76FiAVs9BN3o_Qs-5V-Big/1774277417332-ChatGPT-Image-23-Mar-2026,-22.48.16.webp" alt="Program Pria Kuat - Panduan Latihan Kegel" class="w-full h-auto" loading="eager">
+                <div class="absolute bottom-4 left-4 right-4 flex justify-center gap-2">
+                    <span class="bg-white/90 backdrop-blur-sm text-amber-700 text-xs font-medium px-3 py-1.5 rounded-full shadow">
+                        Video Panduan
+                    </span>
+                    <span class="bg-white/90 backdrop-blur-sm text-amber-700 text-xs font-medium px-3 py-1.5 rounded-full shadow">
+                        E-Book Lengkap
+                    </span>
+                </div>
+            </div>
+
+            <a href="#form-order" class="btn-cta block w-full btn-primary text-white font-bold text-lg py-4 px-6 rounded-xl text-center">
+                YA, SAYA MAU TAHAN LAMA
+            </a>
+            <p class="text-center text-stone-500 text-xs mt-3">
+                Akses instan setelah pembayaran
+            </p>
+        </section>
+
+        <!-- PROBLEM SECTION -->
+        <section class="reveal mb-10">
+            <div class="card-white rounded-2xl p-6">
+              <img src="https://cdn.scalev.id/Image/tc6UXWvQbIdAlu-Rzm8PSk6blcsmaVDMwfLGoO9FBAE/11290448.gif" class="w-32 h-auto mx-auto">
+                <h2 class="font-display text-2xl text-amber-700 mb-6 text-center">
+                    APA KAMU MERASAKAN INI?
+                </h2>
+                
+                <div class="space-y-3">
+                    <div class="flex items-start gap-4 bg-amber-50 rounded-xl p-4 border border-amber-200 card-hover">
+                        <div class="problem-icon bg-red-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <p class="text-stone-700 pt-2">Sering selesai lebih cepat dari yang kamu harapkan</p>
+                    </div>
+                    
+                    <div class="flex items-start gap-4 bg-amber-50 rounded-xl p-4 border border-amber-200 card-hover">
+                        <div class="problem-icon bg-orange-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"></path>
+                            </svg>
+                        </div>
+                        <p class="text-stone-700 pt-2">Merasa tidak bisa mengontrol tubuh sendiri</p>
+                    </div>
+                    
+                    <div class="flex items-start gap-4 bg-amber-50 rounded-xl p-4 border border-amber-200 card-hover">
+                        <div class="problem-icon bg-amber-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                            </svg>
+                        </div>
+                        <p class="text-stone-700 pt-2">Takut pasangan merasa kecewa atau menjauh</p>
+                    </div>
+                    
+                    <div class="flex items-start gap-4 bg-amber-50 rounded-xl p-4 border border-amber-200 card-hover">
+                        <div class="problem-icon bg-yellow-100 rounded-xl flex items-center justify-center">
+                            <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <p class="text-stone-700 pt-2">Kepercayaan diri menurun dan menghindari momen intim</p>
+                    </div>
+                </div>
+
+                <div class="mt-5 p-4 bg-stone-100 rounded-xl border-l-4 border-amber-500">
+                    <p class="text-stone-600 text-sm italic">
+                        "Setiap kali selesai cepat, rasanya pengen banget minta maaf ke pasangan. Tapi nggak bisa terus-terusan gitu..."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- AGITATE SECTION -->
+        <section class="reveal mb-10">
+            <div class="text-center mb-6">
+                <h2 class="font-display text-3xl text-stone-900 mb-3">
+                    MASALAHNYA, BANYAK YANG<br>
+                    <span class="text-gradient-amber">SALAH JALAN</span>
+                </h2>
+            </div>
+            
+            <div class="space-y-4">
+                <div class="flex items-start gap-4 card-white rounded-xl p-5 card-hover">
+                    <svg class="w-6 h-6 text-red-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                    <div>
+                        <p class="text-stone-800 font-medium mb-1">Obat Kuat / Spray Tahan Lama</p>
+                        <p class="text-stone-500 text-sm">Efek samping jangka panjang, ketergantungan, dan nggak menyelesaikan akar masalah</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start gap-4 card-white rounded-xl p-5 card-hover">
+                    <svg class="w-6 h-6 text-red-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                    <div>
+                        <p class="text-stone-800 font-medium mb-1">Suplemen Mahal dengan Klaim Berlebihan</p>
+                        <p class="text-stone-500 text-sm">Habis ratusan ribu tapi hasilnya nggak jelas dan nggak konsisten</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start gap-4 card-white rounded-xl p-5 card-hover">
+                    <svg class="w-6 h-6 text-red-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                    <div>
+                        <p class="text-stone-800 font-medium mb-1">Tips "Google" yang Membingungkan</p>
+                        <p class="text-stone-500 text-sm">Informasi tersebar, nggak terstruktur, dan nggak ada panduan yang jelas</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOLUTION SECTION -->
+        <section class="reveal mb-10">
+            <div class="bg-gradient-to-b from-amber-50 to-white rounded-2xl p-6 border-2 border-amber-200">
+                <div class="text-center mb-6">
+                    <span class="inline-block badge-amber text-xs font-semibold px-3 py-1 rounded-full mb-3">
+                        SOLUSI ALAMI
+                    </span>
+                  <img src="https://cdn.scalev.id/uploads/1770107826/veXbWv6m86oyUX3RQ0nKzQ/Lo-pikir-dia-teriak-karena-cinta-%F0%9F%98%8F-Coba-kasih-Kegel-dulu%E2%80%A6-baru-dia-beneran-nangis-bahagia.-(1).gif" class="w- h-auto mx-auto">
+                    <h2 class="font-display text-3xl text-stone-900 mb-3">
+                        KENALI <span class="text-gradient-amber">PROGRAM PRIA KUAT</span>
+                    </h2>
+                    <p class="text-stone-500 text-sm">
+                        Program latihan kegel terstruktur yang membantu kamu mengontrol tubuh dengan metode yang sudah teruji
+                    </p>
+                </div>
+                <div class="space-y-3 mb-6">
+                    <div class="flex items-center gap-3 bg-white rounded-xl p-4 border border-amber-100 shadow-sm">
+                        <svg class="w-5 h-5 text-amber-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-stone-700">Tahan lebih lama dengan kontrol yang lebih baik</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 bg-white rounded-xl p-4 border border-amber-100 shadow-sm">
+                        <svg class="w-5 h-5 text-amber-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-stone-700">Latihan simpel 5-10 menit sehari di rumah</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 bg-white rounded-xl p-4 border border-amber-100 shadow-sm">
+                        <svg class="w-5 h-5 text-amber-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-stone-700">Tanpa obat, tanpa alat, tanpa efek samping</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 bg-white rounded-xl p-4 border border-amber-100 shadow-sm">
+                        <svg class="w-5 h-5 text-amber-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-stone-700">Panduan video step-by-step yang mudah diikuti</span>
+                    </div>
+                    
+                    <div class="flex items-center gap-3 bg-white rounded-xl p-4 border border-amber-100 shadow-sm">
+                        <svg class="w-5 h-5 text-amber-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span class="text-stone-700">Cocok untuk pemula yang belum pernah latihan</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-4 border border-amber-200">
+                    <p class="text-center text-stone-600 text-sm">
+                        <strong class="text-amber-700">Apa itu Latihan Kegel?</strong><br>
+                        Latihan sederhana untuk memperkuat otot dasar panggul yang berperan penting dalam kontrol ejakulasi
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- COACH SECTION -->
+        <section class="reveal mb-10">
+            <div class="card-white rounded-2xl p-6 overflow-hidden relative">
+                <!-- Decorative Background -->
+                <div class="absolute top-0 right-0 w-32 h-32 bg-amber-100 rounded-full -translate-y-1/2 translate-x-1/2 opacity-50"></div>
+                
+                <div class="text-center mb-5 relative">
+                    <span class="inline-block badge-amber text-xs font-semibold px-3 py-1 rounded-full mb-3">
+                        DIBUAT OLEH AHLI
+                    </span>
+                    <h2 class="font-display text-2xl text-stone-900">
+                        KENALI PELATIH ANDA
+                    </h2>
+                </div>
+                
+                <div class="flex flex-col items-center relative">
+                    <!-- Coach Photo with Ring -->
+                    <div class="coach-ring mb-4 shadow-lg">
+                        <div class="w-28 h-28 rounded-full overflow-hidden bg-amber-50">
+                            <img src="https://cdn.scalev.id/uploads/1774278012/vx4QcIvIHT-dW--LBOzNdg/1774278011586-ChatGPT-Image-23-Mar-2026,-22.59.16.webp" alt="Foto Coach Program Pria Kuat" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    
+                    <!-- Verified Badge -->
+                    <div class="flex items-center gap-2 bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-2">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>Terverifikasi</span>
+                    </div>
+                    
+                    <h3 class="text-xl font-bold text-stone-800">Coach Andika</h3>
+                    <p class="text-amber-600 text-sm font-medium mb-3">Praktisi Kesehatan Pria & Pelatih Vitalitas</p>
+                    
+                    <p class="text-stone-600 text-sm text-center leading-relaxed max-w-sm mb-5">
+                        Dengan pengalaman lebih dari 8 tahun membantu pria mengatasi masalah intim, Coach Andika telah membantu ribuan klien meraih kehidupan intim yang lebih berkualitas melalui metode yang teruji dan aman.
+                    </p>
+                    
+                    <!-- Credentials -->
+                    <div class="grid grid-cols-3 gap-3 w-full max-w-xs">
+                        <div class="bg-amber-50 rounded-xl p-3 text-center border border-amber-100">
+                            <p class="font-display text-2xl text-amber-600">8+</p>
+                            <p class="text-stone-500 text-xs">Tahun</p>
+                        </div>
+                        <div class="bg-amber-50 rounded-xl p-3 text-center border border-amber-100">
+                            <p class="font-display text-2xl text-amber-600">5K+</p>
+                            <p class="text-stone-500 text-xs">Klien</p>
+                        </div>
+                        <div class="bg-amber-50 rounded-xl p-3 text-center border border-amber-100">
+                            <p class="font-display text-2xl text-amber-600">98%</p>
+                            <p class="text-stone-500 text-xs">Puas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOCIAL PROOF -->
+        <section class="reveal mb-10">
+            <div class="text-center mb-6">
+                <h2 class="font-display text-2xl text-stone-900 mb-2">
+                    DIPERCAYA RIBUAN PRIA
+                </h2>
+                <p class="text-stone-500 text-sm">Buktinya mereka sudah merasakan perubahannya</p>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-4 mb-6">
+                <div class="card-white rounded-xl p-4 text-center">
+                    <p class="font-display text-3xl text-amber-600">2,847+</p>
+                    <p class="text-stone-500 text-xs mt-1">Member Aktif</p>
+                </div>
+                <div class="card-white rounded-xl p-4 text-center">
+                    <p class="font-display text-3xl text-amber-600">4.8</p>
+                    <p class="text-stone-500 text-xs mt-1">Rating</p>
+                </div>
+                <div class="card-white rounded-xl p-4 text-center">
+                    <p class="font-display text-3xl text-amber-600">94%</p>
+                    <p class="text-stone-500 text-xs mt-1">Puas</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIAL SECTION -->
+        <section class="reveal mb-10">
+            <h2 class="font-display text-2xl text-stone-900 text-center mb-6">
+                KATA MEREKA YANG SUDAH COBA
+            </h2>
+            
+            <div class="space-y-4">
+                <div class="card-white rounded-xl p-5 card-hover">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center">
+                            <span class="text-amber-700 font-bold">R</span>
+                        </div>
+                        <div>
+                            <p class="text-stone-800 font-medium">Rizky, 32 tahun</p>
+                            <div class="flex gap-0.5">
+                                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        "Awalnya skeptis, tapi setelah 2 minggu latihan rutin, rasanya beda banget. Sekarang bisa kontrol lebih lama dan istrinya juga lebih senang."
+                    </p>
+                </div>
+
+                <div class="card-white rounded-xl p-5 card-hover">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center">
+                            <span class="text-amber-700 font-bold">D</span>
+                        </div>
+                        <div>
+                            <p class="text-stone-800 font-medium">Doni, 28 tahun</p>
+                            <div class="flex gap-0.5">
+                                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        "Gue udah coba macem-macem obat, tapi cuma ini yang bener-bener ngasih hasil permanen. Latihannya gampang dan bisa dilakukan kapan aja."
+                    </p>
+                </div>
+
+                <div class="card-white rounded-xl p-5 card-hover">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 bg-amber-100 rounded-full flex items-center justify-center">
+                            <span class="text-amber-700 font-bold">A</span>
+                        </div>
+                        <div>
+                            <p class="text-stone-800 font-medium">Andi, 35 tahun</p>
+                            <div class="flex gap-0.5">
+                                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                                <svg class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        "Sebelumnya confident gue turun drastis. Setelah ikut program ini dan konsisten latihan, sekarang lebih pede. Worth every penny!"
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMPARISON SECTION -->
+        <section class="reveal mb-10">
+            <h2 class="font-display text-2xl text-stone-900 text-center mb-6">
+                BEDANYA DENGAN YANG LAIN
+            </h2>
+            
+            <div class="card-white rounded-2xl overflow-hidden">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="border-b border-stone-200 bg-stone-50">
+                            <th class="py-4 px-4 text-left text-stone-500 font-medium">Perbandingan</th>
+                            <th class="py-4 px-4 text-center text-amber-600 font-medium">Pria Kuat</th>
+                            <th class="py-4 px-4 text-center text-stone-400 font-medium">Obat Kuat</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-stone-100">
+                            <td class="py-3 px-4 text-stone-700">Metode Alami</td>
+                            <td class="py-3 px-4 text-center">
+                                <svg class="w-5 h-5 text-green-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </td>
+                            <td class="py-3 px-4 text-center">
+                                <svg class="w-5 h-5 text-red-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-stone-100">
+                            <td class="py-3 px-4 text-stone-700">Tanpa Efek Samping</td>
+                            <td class="py-3 px-4 text-center">
+                                <svg class="w-5 h-5 text-green-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </td>
+                            <td class="py-3 px-4 text-center">
+                                <svg class="w-5 h-5 text-red-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-stone-100">
+                            <td class="py-3 px-4 text-stone-700">Hasil Permanen</td>
+                            <td class="py-3 px-4 text-center">
+                                <svg class="w-5 h-5 text-green-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </td>
+                            <td class="py-3 px-4 text-center">
+                                <svg class="w-5 h-5 text-red-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-stone-100">
+                            <td class="py-3 px-4 text-stone-700">Bisa Latihan di Rumah</td>
+                            <td class="py-3 px-4 text-center">
+                                <svg class="w-5 h-5 text-green-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </td>
+                            <td class="py-3 px-4 text-center">
+                                <svg class="w-5 h-5 text-red-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            </td>
+                        </tr>
+                        <tr class="border-b border-stone-100">
+                            <td class="py-3 px-4 text-stone-700">Panduan Video</td>
+                            <td class="py-3 px-4 text-center">
+                                <svg class="w-5 h-5 text-green-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </td>
+                            <td class="py-3 px-4 text-center">
+                                <svg class="w-5 h-5 text-red-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 text-stone-700">Tanpa Ketergantungan</td>
+                            <td class="py-3 px-4 text-center">
+                                <svg class="w-5 h-5 text-green-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </td>
+                            <td class="py-3 px-4 text-center">
+                                <svg class="w-5 h-5 text-red-400 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- BONUS SECTION -->
+        <section class="reveal mb-10">
+            <div class="text-center mb-6">
+                <span class="inline-block badge-amber text-xs font-semibold px-3 py-1 rounded-full mb-3">
+                    BONUS SPESIAL
+                </span>
+                <h2 class="font-display text-2xl text-stone-900 mb-2">
+                    MATERI LENGKAP DALAM SATU PAKET
+                </h2>
+            </div>
+            
+            <div class="space-y-3">
+                <div class="bg-gradient-to-r from-amber-100 to-amber-50 rounded-xl p-4 border-2 border-amber-300">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-amber-700 text-xs font-medium">PRODUK UTAMA</span>
+                            <p class="text-stone-800 font-medium mt-1">E-Book Senam Kegel + Video Gerakan</p>
+                        </div>
+                        <span class="text-amber-700 font-semibold">Rp 399.000</span>
+                    </div>
+                </div>
+                
+                <div class="card-white rounded-xl p-4">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-green-600 text-xs font-medium">BONUS #1</span>
+                            <p class="text-stone-800 font-medium mt-1">E-Book Makanan Sehat untuk Vitalitas Pria</p>
+                        </div>
+                        <span class="text-stone-400 line-through">Rp 299.000</span>
+                    </div>
+                </div>
+                
+                <div class="card-white rounded-xl p-4">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-green-600 text-xs font-medium">BONUS #2</span>
+                            <p class="text-stone-800 font-medium mt-1">Seni Bercinta di Ranjang</p>
+                        </div>
+                        <span class="text-stone-400 line-through">Rp 167.000</span>
+                    </div>
+                </div>
+                
+                <div class="card-white rounded-xl p-4">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span class="text-green-600 text-xs font-medium">BONUS #3</span>
+                            <p class="text-stone-800 font-medium mt-1">E-Book Panduan Gaya Seksual</p>
+                        </div>
+                        <span class="text-stone-400 line-through">Rp 167.000</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4 bg-stone-100 rounded-xl p-4 border border-stone-200">
+                <div class="flex justify-between items-center">
+                    <span class="text-stone-500">Total Value:</span>
+                    <span class="text-stone-400 line-through text-lg">Rp 1.032.000</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- OBJECTION HANDLING - GARANSI UANG KEMBALI -->
+        <section class="reveal mb-10">
+            <div class="bg-gradient-to-b from-green-50 to-white rounded-2xl p-6 border-2 border-green-300 shadow-lg">
+                <div class="text-center mb-5">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-green-500 rounded-full mb-4 guarantee-ring">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    
+                    <h2 class="font-display text-xl text-stone-800 mb-2">
+                        "KALAU UDAH BELI TAPI NGGAK ADA PERUBAHAN?"
+                    </h2>
+                </div>
+
+                <div class="bg-white rounded-xl p-5 border border-green-200 mb-4">
+                    <div class="flex items-center justify-center gap-2 mb-3">
+                        <div class="guarantee-shimmer text-white font-bold text-sm px-4 py-2 rounded-lg shadow-md">
+                            GARANSI 7 HARI UANG KEMBALI
+                        </div>
+                    </div>
+                    
+                    <p class="text-stone-600 text-center leading-relaxed mb-4">
+                        Kami sangat yakin dengan program ini. Jika setelah 7 hari kamu sudah latihan rutin tapi <strong class="text-green-700">tidak merasakan perubahan sama sekali</strong>, kami akan mengembalikan 100% uangmu tanpa pertanyaan!
+                    </p>
+                    
+                    <div class="space-y-2">
+                        <div class="flex items-center gap-2 text-sm text-stone-600">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Tidak ada pertanyaan rumit</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-stone-600">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>Proses refund cepat dalam 1x24 jam</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-stone-600">
+                            <svg class="w-5 h-5 text-green-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            <span>100% uang kembali tanpa potongan</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-green-100 rounded-xl p-4 border-l-4 border-green-500">
+                    <p class="text-stone-700 text-sm text-center">
+                        <strong class="text-green-700">Risiko 100% di kami.</strong> Kamu tidak ada yang perlu ditakutkan. Kalau program ini nggak cocok, tinggal bilang dan uangmu kembali.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- FAQ SECTION -->
+        <section class="reveal mb-10">
+            <h2 class="font-display text-2xl text-stone-900 text-center mb-6">
+                PERTANYAAN YANG SERING DITANYAKAN
+            </h2>
+            
+            <div class="space-y-3">
+                <div class="card-white rounded-xl overflow-hidden">
+                    <button class="faq-toggle w-full p-4 text-left flex justify-between items-center" aria-expanded="false">
+                        <span class="text-stone-800 font-medium">Apakah latihan ini sulit dilakukan?</span>
+                        <svg class="w-5 h-5 text-amber-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-content px-4 text-stone-500 text-sm">
+                        Tidak sama sekali. Latihan kegel sangat simpel dan bisa dilakukan siapa saja, bahkan pemula yang belum pernah olahraga. Cukup 5-10 menit sehari dengan mengikuti video panduan yang sudah disediakan.
+                    </div>
+                </div>
+                
+                <div class="card-white rounded-xl overflow-hidden">
+                    <button class="faq-toggle w-full p-4 text-left flex justify-between items-center" aria-expanded="false">
+                        <span class="text-stone-800 font-medium">Berapa lama sampai merasakan hasilnya?</span>
+                        <svg class="w-5 h-5 text-amber-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-content px-4 text-stone-500 text-sm">
+                        Setiap orang berbeda. Beberapa member merasakan perubahan dalam 1-2 minggu, yang lain butuh 3-4 minggu. Yang jelas, konsistensi adalah kunci utama.
+                    </div>
+                </div>
+                
+                <div class="card-white rounded-xl overflow-hidden">
+                    <button class="faq-toggle w-full p-4 text-left flex justify-between items-center" aria-expanded="false">
+                        <span class="text-stone-800 font-medium">Apakah butuh alat khusus?</span>
+                        <svg class="w-5 h-5 text-amber-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-content px-4 text-stone-500 text-sm">
+                        Tidak perlu alat sama sekali. Latihan ini murni menggunakan otot tubuhmu sendiri. Bisa dilakukan di mana saja dan kapan saja tanpa ada yang menyadari.
+                    </div>
+                </div>
+                
+                <div class="card-white rounded-xl overflow-hidden">
+                    <button class="faq-toggle w-full p-4 text-left flex justify-between items-center" aria-expanded="false">
+                        <span class="text-stone-800 font-medium">Bagaimana cara mendapatkan akses?</span>
+                        <svg class="w-5 h-5 text-amber-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-content px-4 text-stone-500 text-sm">
+                        Setelah pembayaran berhasil, link akses akan dikirim otomatis ke email dan WhatsApp yang kamu daftarkan. Prosesnya instan, tidak perlu menunggu lama.
+                    </div>
+                </div>
+                
+                <div class="card-white rounded-xl overflow-hidden">
+                    <button class="faq-toggle w-full p-4 text-left flex justify-between items-center" aria-expanded="false">
+                        <span class="text-stone-800 font-medium">Apakah privasi saya terjaga?</span>
+                        <svg class="w-5 h-5 text-amber-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-content px-4 text-stone-500 text-sm">
+                        Ya, 100% terjaga. Transaksi akan tampil dengan nama yang diskrit. Tidak ada yang akan tahu kamu membeli produk ini kecuali kamu sendiri yang memberitahu.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GUARANTEE SECTION -->
+        <section class="reveal mb-10">
+            <div class="bg-gradient-to-b from-green-50 to-white rounded-2xl p-6 border-2 border-green-200">
+                <div class="flex items-start gap-4">
+                    <div class="w-14 h-14 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                        <svg class="w-7 h-7 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-stone-800 font-bold text-lg mb-2">Garansi Akses Selamanya</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            Sekali bayar, akses selamanya. Kamu bisa mengulang materi kapanpun tanpa batas waktu. Tidak ada biaya bulanan atau tersembunyi.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICING SECTION -->
+        <section id="form-order" class="reveal mb-10">
+            <div class="bg-gradient-to-b from-amber-50 to-white rounded-2xl p-6 border-2 border-amber-300 relative overflow-hidden shadow-lg">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-amber-200/50 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                
+                <div class="relative">
+                    <div class="text-center mb-6">
+                        <span class="inline-block bg-red-100 text-red-600 text-xs font-bold px-3 py-1 rounded-full mb-3 border border-red-200">
+                            PROMO TERBATAS
+                        </span>
+                        <h2 class="font-display text-3xl text-stone-900 mb-2">
+                            PROGRAM PRIA KUAT
+                        </h2>
+                        <p class="text-stone-500 text-sm">Akses Lengkap + Semua Bonus</p>
+                    </div>
+                    
+                    <div class="text-center mb-6">
+                        <div class="flex items-center justify-center gap-3 mb-2">
+                            <span class="text-stone-400 line-through text-lg">Rp 399.000</span>
+                            <span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">HEMAT 63%</span>
+                        </div>
+                        <p class="font-display text-5xl text-amber-600">Rp 149.000</p>
+                        <p class="text-stone-400 text-xs mt-1">Pembayaran satu kali, akses selamanya</p>
+                    </div>
+                    
+                    <a href="#form-order" class="btn-cta block w-full btn-primary text-white font-bold text-lg py-4 px-6 rounded-xl text-center">
+                        BELI SEKARANG
+                    </a>
+                    
+                    <div class="flex items-center justify-center gap-4 mt-4 text-stone-500 text-xs">
+                        <div class="flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                            </svg>
+                            <span>Pembayaran Aman</span>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                            <span>Akses Instan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4 card-white rounded-xl p-4">
+                <p class="text-stone-500 text-xs text-center mb-3">Metode Pembayaran</p>
+                <div class="flex justify-center gap-3">
+                    <div class="bg-stone-100 rounded-lg px-3 py-2">
+                        <span class="text-stone-600 text-xs font-medium">QRIS</span>
+                    </div>
+                    <div class="bg-stone-100 rounded-lg px-3 py-2">
+                        <span class="text-stone-600 text-xs font-medium">Transfer Bank</span>
+                    </div>
+                    <div class="bg-stone-100 rounded-lg px-3 py-2">
+                        <span class="text-stone-600 text-xs font-medium">E-Wallet</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="reveal text-center py-6 border-t border-stone-200">
+            <p class="text-stone-400 text-xs mb-2">
+                Program Pria Kuat 2024. All rights reserved.
+            </p>
+            <p class="text-stone-300 text-xs">
+                Privasi Anda terjaga 100%
+            </p>
+        </footer>
+
+    </main>
+
+    <script>
+        const countdownElement = document.getElementById('countdown');
+        let countdownInterval = null;
+
+        function initScrollReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                        }
+                    });
+                }, {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                });
+                
+                reveals.forEach(el => observer.observe(el));
+            } else {
+                reveals.forEach(el => el.classList.add('active'));
+            }
+        }
+
+        function initFAQ() {
+            const faqToggles = document.querySelectorAll('.faq-toggle');
+            
+            faqToggles.forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const content = this.nextElementSibling;
+                    const icon = this.querySelector('svg');
+                    const isExpanded = this.getAttribute('aria-expanded') === 'true';
+                    
+                    if (isExpanded) {
+                        content.classList.remove('open');
+                        content.style.maxHeight = '0';
+                        icon.style.transform = 'rotate(0deg)';
+                    } else {
+                        content.classList.add('open');
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        icon.style.transform = 'rotate(180deg)';
+                    }
+                    
+                    this.setAttribute('aria-expanded', !isExpanded);
+                });
+            });
+        }
+
+        function initCountdown() {
+            if (!countdownElement) return;
+            
+            let endTime = localStorage.getItem('promoEndTime');
+            
+            if (!endTime || new Date(endTime) < new Date()) {
+                const now = new Date();
+                now.setHours(now.getHours() + 24);
+                endTime = now.toISOString();
+                localStorage.setItem('promoEndTime', endTime);
+            }
+            
+            function updateCountdown() {
+                const now = new Date();
+                const end = new Date(endTime);
+                const diff = end - now;
+                
+                if (diff <= 0) {
+                    countdownElement.textContent = '00:00:00';
+                    if (countdownInterval) {
+                        clearInterval(countdownInterval);
+                    }
+                    return;
+                }
+                
+                const hours = Math.floor(diff / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                countdownElement.textContent = 
+                    String(hours).padStart(2, '0') + ':' + 
+                    String(minutes).padStart(2, '0') + ':' + 
+                    String(seconds).padStart(2, '0');
+            }
+            
+            updateCountdown();
+            countdownInterval = setInterval(updateCountdown, 1000);
+        }
+
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initScrollReveal();
+            initFAQ();
+            initCountdown();
+            initSmoothScroll();
+        });
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.style.scrollBehavior = 'auto';
+        }
+    </script>
+</body>
+</html>
